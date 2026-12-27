@@ -1,0 +1,31 @@
+import type { L } from "@/lib/i18n";
+
+export const form = {
+  title: { fi: "Pyydä tarjous", en: "Request a quote", sv: "Begär offert" },
+  intro: { fi: "Valitse palvelu, niin kysymme vain siihen liittyvät asiat. Arviot riittävät.", en: "Choose a service and we only ask what relates to it. Estimates are fine.", sv: "Välj en tjänst så frågar vi bara det som hör till den. Uppskattningar räcker." },
+  service: { fi: "Mistä on kyse?", en: "What is it about?", sv: "Vad gäller det?" },
+  about: { fi: "Kohteen tiedot", en: "About the project", sv: "Om projektet" },
+  choose: { fi: "Valitse", en: "Choose", sv: "Välj" },
+  message: { fi: "Kerro kohteesta", en: "Describe the project", sv: "Beskriv projektet" },
+  messageHint: { fi: "Mitä teet, missä ja milloin?", en: "What are you doing, where and when?", sv: "Vad ska du göra, var och när?" },
+  files: { fi: "Piirustukset tai valokuvat", en: "Drawings or photos", sv: "Ritningar eller foton" },
+  filesHint: { fi: "PDF, JPG tai PNG, vapaaehtoinen", en: "PDF, JPG or PNG, optional", sv: "PDF, JPG eller PNG, frivilligt" },
+  you: { fi: "Yhteystietosi", en: "Your details", sv: "Dina uppgifter" },
+  type: { fi: "Olen", en: "I am", sv: "Jag är" },
+  types: [
+    { id: "home", label: { fi: "Yksityishenkilö", en: "A private client", sv: "Privatperson" } },
+    { id: "business", label: { fi: "Yritys", en: "A company", sv: "Företag" } },
+    { id: "association", label: { fi: "Taloyhtiö", en: "A housing association", sv: "Bostadsförening" } },
+  ],
+  name: { fi: "Nimi", en: "Name", sv: "Namn" },
+  email: { fi: "Sähköposti", en: "Email", sv: "E-post" },
+  phone: { fi: "Puhelin (vapaaehtoinen)", en: "Phone (optional)", sv: "Telefon (frivilligt)" },
+  send: { fi: "Lähetä tarjouspyyntö", en: "Send request", sv: "Skicka förfrågan" },
+  errName: { fi: "Kirjoita nimesi.", en: "Enter your name.", sv: "Skriv ditt namn." },
+  errEmail: { fi: "Kirjoita sähköposti muodossa nimi@osoite.fi.", en: "Enter an email like name@example.com.", sv: "Skriv e-posten i formen namn@exempel.se." },
+  errMessage: { fi: "Kerro kohteesta ainakin yhdellä lauseella.", en: "Describe the project in at least one sentence.", sv: "Beskriv projektet med minst en mening." },
+  doneTitle: { fi: "Lomake toimii", en: "The form works", sv: "Formuläret fungerar" },
+  doneText: { fi: "Tämä on demo, joten mitään ei lähetetty. Valmiilla sivulla pyyntö menee tästä yrityksen sähköpostiin:", en: "This is a demo, so nothing was sent. On the finished site the request goes to the company’s email:", sv: "Det här är en demo, så inget skickades. På den färdiga sidan går förfrågan till företagets e-post:" },
+  again: { fi: "Täytä uudelleen", en: "Fill in again", sv: "Fyll i igen" },
+  steps: { fi: "Mitä sitten tapahtuu", en: "What happens next", sv: "Vad händer sedan" },
+};

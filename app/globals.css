@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@theme {
+  --color-utu: #cbdade;
+  --color-betoni: #e9eeee;
+  --color-teras: #10262f;
+  --color-monja: #b5301a;
+  --color-monja-t: #8f2412;
+  --color-puu: #ecd0a0;
+  --font-sans: var(--font-fira), "Segoe UI", sans-serif;
+}
+
+@layer base {
+  :root { --gutter: clamp(1.15rem, 4vw, 3.5rem); }
+  html { scroll-padding-top: 1.5rem; -webkit-text-size-adjust: 100%; }
+  body { background: #fff; color: var(--color-teras); font-size: 1.125rem; line-height: 1.6; }
+  h1, h2, h3 { font-weight: 500; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  button, select, summary { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--color-monja); outline-offset: 3px; }
+  .on-dark :focus-visible { outline-color: var(--color-puu); }
+}
+
+@layer components {
+  .wrap { width: 100%; max-width: 92rem; margin-inline: auto; padding-inline: var(--gutter); }
+  .h1 { font-size: clamp(2.35rem, 5.1vw, 4.9rem); line-height: 1.02; letter-spacing: -0.032em; }
+  .h2 { font-size: clamp(1.9rem, 3.5vw, 3.1rem); line-height: 1.08; letter-spacing: -0.024em; }
+  .h3 { font-size: clamp(1.35rem, 1.9vw, 1.7rem); line-height: 1.2; letter-spacing: -0.012em; }
+  .lead { font-size: clamp(1.15rem, 1.5vw, 1.35rem); line-height: 1.45; }
+  .link { font-weight: 500; text-decoration: underline; text-decoration-color: var(--color-monja); text-decoration-thickness: 2px; text-underline-offset: 0.24em; }
+  .link:hover { text-decoration-thickness: 4px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem; padding: 0.6rem 1.5rem; background: var(--color-monja); color: #fff; font-weight: 500; line-height: 1.2; }
+  .btn:hover { background: var(--color-monja-t); }
+
+  /* Malli, jossa viiva vaihtaa valmiin rakennuksen rungoksi. --at tulee komponentista. */
+  .compare { position: relative; }
+  .compare-stage { position: relative; touch-action: pan-y; user-select: none; cursor: ew-resize; }
+  .compare-stage img { display: block; width: 100%; height: auto; pointer-events: none; }
+  .compare-done { clip-path: inset(0 0 0 var(--at)); }
+  .compare-frame { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--at)) 0 0); }
+  .compare-line { position: absolute; top: 1.5rem; bottom: 0; left: var(--at); width: 2px; margin-left: -1px; background: var(--color-teras); pointer-events: none; }
+  .compare-bar { position: relative; z-index: 6; height: 3rem; }
+  .compare-range { --grip: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 16' fill='none' stroke='white' stroke-width='2'%3E%3Cpath d='M9 2 3 8l6 6M23 2l6 6-6 6'/%3E%3C/svg%3E"); display: block; appearance: none; width: 100%; height: 3rem; margin: 0; background: transparent; cursor: ew-resize; }
+  .compare-range::-webkit-slider-thumb { appearance: none; width: 56px; height: 2.75rem; border: 0; border-radius: 0; background: var(--color-teras) var(--grip) center / 2rem no-repeat; }
+  .compare-range::-moz-range-thumb { width: 56px; height: 2.75rem; border: 0; border-radius: 0; background: var(--color-teras) var(--grip) center / 2rem no-repeat; }
+  .compare-range:focus-visible { outline: none; }
+  .compare-range:focus-visible::-webkit-slider-thumb { outline: 3px solid var(--color-monja); outline-offset: 3px; }
+  .compare-range:focus-visible::-moz-range-thumb { outline: 3px solid var(--color-monja); outline-offset: 3px; }
+  .compare-labels { position: absolute; top: 0; left: var(--at); }
+  .compare-labels button { position: absolute; top: 0; height: 3rem; padding-inline: 0.75rem; font-weight: 500; white-space: nowrap; }
+  .compare-labels button:first-child { right: 28px; }
+  .compare-labels button:last-child { left: 28px; }
+  .compare-labels button:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+
+  .pin { position: absolute; display: flex; align-items: center; translate: -50% -100%; background: #fff; color: var(--color-teras); line-height: 1; white-space: nowrap; }
+  .pin b { display: grid; place-items: center; min-width: 2.1rem; height: 2.1rem; background: var(--color-monja); color: #fff; font-size: 1.1rem; font-weight: 600; }
+  .pin span { padding-inline: 0.45rem 0.5rem; font-size: 0.82rem; font-weight: 500; }
+  .pin::after { content: ""; position: absolute; left: 50%; top: 100%; width: 2px; height: 1.2rem; margin-left: -1px; background: var(--color-monja); }
+  a.pin::before { content: ""; position: absolute; inset: -0.5rem; }
+  a.pin:hover, a.pin:focus-visible { background: var(--color-teras); color: #fff; z-index: 5; }
+  .mark { position: absolute; display: grid; place-items: center; width: 2rem; height: 2rem; translate: -50% -50%; background: var(--color-teras); color: #fff; font-weight: 600; font-size: 1.05rem; line-height: 1; box-shadow: 0 0 0 2px #fff; }
+
+  .field { display: block; }
+  .field > span, legend { font-weight: 500; }
+  .field small { display: block; font-size: 0.95rem; opacity: 0.8; }
+  .input { width: 100%; min-height: 3.25rem; margin-top: 0.35rem; padding: 0.7rem 0.9rem; border: 1.5px solid #5d717a; background: #fff; font-size: 1.0625rem; }
+  .input[aria-invalid="true"] { border-color: var(--color-monja); border-width: 2px; }
+  .err { margin-top: 0.35rem; color: var(--color-monja-t); font-weight: 500; }
+
+  @media (width >= 48rem) {
+    .pin b { min-width: 2.7rem; height: 2.7rem; font-size: 1.45rem; }
+    .pin span { padding-inline: 0.75rem 0.9rem; font-size: 0.95rem; }
+    .pin::after { height: 1.8rem; }
+    .mark { width: 2.4rem; height: 2.4rem; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
